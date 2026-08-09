@@ -16,9 +16,14 @@ fn main() {
     // ============= [Floating Point Types]
     let pi: f64 = 3.14;
     println!("{}", pi);
+
+    // ============= [Boolean]
+    let is_snowing: bool = true;
+    println!("Is it snowing? {}", is_snowing);
+
+    // ============= [Character]
+    let letter: char = 'a';
+    println!("First Letter is ");
+
     
-
-
-
-
 }
