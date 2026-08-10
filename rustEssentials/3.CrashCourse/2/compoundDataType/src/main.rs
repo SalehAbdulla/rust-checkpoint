@@ -15,8 +15,21 @@ fn main() {
     println!("Fruits 3 : {:?}", fruits[2]);
 
     // Tuples
-    let human: (String, i32, bool) = ("Alice", 30, false);
+    let human: (String, i32, bool) = ("Alice".to_string(), 30, false);
     println!("Human Tuple: {:?}", human);
 
+    let my_mix_tuple = ("Saleh", 23, true, [1,2 ,3, 4, 5]);
+    println!("My mix tuple: {:?}", my_mix_tuple);
+    
+
+    // Slices: dynamic sequence of elements [1, 2, 3, 4, ....]
+    let number_slices:&[i32] = &[1, 2, 3, 4, 5];
+    println!("Number Slice: {:?}", number_slices);
+
+    let animal_slices = ["cat", "dog"];
+    println!("animals: {:?}", animal_slices);
+
+
+    
 
 }   
