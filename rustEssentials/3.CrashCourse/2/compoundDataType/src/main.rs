@@ -11,3 +11,4 @@ fn main() {
     let human: (&str, i32, bool) = ("Saleh", 27, true);
     println!("{:?}", human);
 }
+// 31:59
