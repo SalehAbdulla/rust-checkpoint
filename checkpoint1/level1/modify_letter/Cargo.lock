@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "matrix_app"
+name = "modify_letter"
 version = "0.1.0"
