@@ -1,7 +1,11 @@
-
-
 use std::collections::HashMap;
 
 pub fn smallest(h: HashMap<&str, i32>) -> i32 {
-    h.values().copied().min().unwrap_or(i32::MAX)
+    let mut sm = i32::MAX;
+    for i in h.values() {
+        if *i < sm {
+            sm = *i
+        }
+    }
+    sm    
 }

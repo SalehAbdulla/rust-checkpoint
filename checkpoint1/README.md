@@ -15,6 +15,7 @@ checkpoint1/
     └── {slug}/
         ├── Cargo.toml
         ├── README.md          # the subject/instructions
+        ├── solution.rs        # reference solution (not compiled)
         ├── src/
         │   ├── lib.rs         # write your solution here
         │   └── main.rs        # the "usage" example from the subject
@@ -56,6 +57,9 @@ implement them, which is the point. Everything else is green.
 
 ## Notes
 
+- Every exercise folder also contains a **`solution.rs`** — a complete, minimal reference
+  solution that passes that exercise's tests. It is *not* compiled by `cargo test`; copy it
+  into `src/lib.rs` (or `src/main.rs` for the binary exercises) when you want to use it.
 - The test files are the official reboot01 / 01-edu `<slug>_test` suites — the same
   code the site compiles server-side, so passing locally means passing there.
 - The original suites are separate `<slug>_test` crates; here they are wired up as

@@ -55,3 +55,6 @@ $ cargo test
 - `*` marks an exercise where the site's own test differs from the public 01-edu suite
   (it changed the signatures), so the local test file is adapted to the signatures this site
   uses. Confirmed against the site's runner, which reports the same test names.
+- Every exercise folder also contains a **`solution.rs`** — a complete, minimal reference
+  solution that passes that exercise's tests. It is *not* compiled by `cargo test`; copy it
+  into `src/lib.rs` (or `src/main.rs` for the binary exercises) when you want to use it.
