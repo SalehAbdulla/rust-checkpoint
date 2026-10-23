@@ -3,5 +3,5 @@ pub fn is_prime(n: usize) -> bool {
 }
 
 pub fn next_prime(nbr: usize) -> usize {
-    (..nbr).filter(|&n| is_prime(n)).unwrap()
+    (nbr..).find(|&n| is_prime(n)).unwrap()
 }
