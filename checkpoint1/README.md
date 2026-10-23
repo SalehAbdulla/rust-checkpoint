@@ -4,8 +4,9 @@ Local mirror of the **Checkpoint 1** exercises from
 <https://rust-checkpoints.appsyss.com>, with the same test cases the checkpoints run.
 
 Checkpoints 2, 3 and the final checkpoint live in `checkpoint2/`, `checkpoint3/` and
-`checkpoint4/`. Exercises that a later checkpoint reuses stay here — each of those READMEs
-has a table mapping every exercise of that checkpoint to its local path.
+`checkpoint4/`. Exercises that a later checkpoint reuses are also **copied there**, so each
+checkpoint folder holds every exercise of that checkpoint — its README table lists them all.
+The copies are identical and independent, so editing one does not change the others.
 
 Each exercise is its own Cargo crate:
 
@@ -46,14 +47,14 @@ $ for d in level*/*/; do (cd "$d" && echo "== $d" && cargo test -q); done
 | 2     | `modify_letter`        | lib  | 4     | ✅ passing |
 | 2     | `reverse_it`           | lib  | 1     | ✅ passing |
 | 2     | `smallest`             | lib  | 4     | ✅ passing |
-| 3     | `counting_words`       | lib  | 6     | ⬜ `todo!()` |
+| 3     | `counting_words`       | lib  | 6     | ✅ passing |
 | 3     | `inv_pyramid`          | lib  | 1     | ⬜ `todo!()` |
-| 3     | `partial_sums`         | lib  | 2     | ⬜ `todo!()` |
-| 4     | `insertion_sort`       | lib  | 3     | ⬜ `todo!()` |
-| 4     | `rpn`                  | bin  | 4     | ⬜ `todo!()` |
+| 3     | `partial_sums`         | lib  | 2     | ✅ passing |
+| 4     | `insertion_sort`       | lib  | 3     | ✅ passing |
+| 4     | `rpn`                  | bin  | 4     | ✅ passing |
 
-Exercises marked `todo!()` are the ones still to solve — `cargo test` fails until you
-implement them, which is the point. Everything else is green.
+Exercises marked `⬜` are the ones still to solve — `cargo test` fails until you implement
+them, which is the point. Everything else is green.
 
 ## Notes
 

@@ -3,26 +3,31 @@
 Local mirror of the **Checkpoint 2** exercises from <https://rust-checkpoints.appsyss.com>, with the same test cases the
 checkpoints run.
 
-An exercise that also appears in an earlier checkpoint lives in that
-checkpoint's folder — the table points to it.
+An exercise that appears in more than one checkpoint is **copied into each of them**, so
+every checkpoint folder below is self-contained: it holds *all* of that checkpoint's
+exercises. The copies are identical and independent — editing one does not change the
+others.
 
 | Level | Exercise | Local path | Status |
 | ----- | -------- | ---------- | ------ |
-| 1 | `nextprime` | `checkpoint2/level1/nextprime` | 1 test(s) waiting on `todo!()` |
-| 1 | `previousprime` | `checkpoint2/level1/previousprime` | 1 test(s) waiting on `todo!()` |
-| 1 | `reverse_it` | `checkpoint1/level2/reverse_it` | 1 passing |
-| 2 | `count_factorial_steps` | `checkpoint2/level2/count_factorial_steps` | 2 test(s) waiting on `todo!()` |
-| 2 | `lucas_number` | `checkpoint2/level2/lucas_number` | 1 test(s) waiting on `todo!()` |
-| 2 | `matrix_determinant` | `checkpoint2/level2/matrix_determinant` | 3 test(s) waiting on `todo!()` |
-| 2 | `own_and_return` | `checkpoint2/level2/own_and_return` | starter incomplete — fill in the blanks |
-| 3 | `check_user_name` | `checkpoint2/level3/check_user_name` | starter incomplete — fill in the blanks |
-| 3 | `dress_code` | `checkpoint2/level3/dress_code` | starter incomplete — fill in the blanks |
-| 3 | `get_document_id` | `checkpoint2/level3/get_document_id` | 4 test(s) waiting on `todo!()` |
-| 4 | `order_books` | `checkpoint2/level4/order_books` | starter incomplete — fill in the blanks |
-| 4 | `prime_checker` | `checkpoint2/level4/prime_checker` | starter incomplete — fill in the blanks |
-| 4 | `rot21` | `checkpoint2/level4/rot21` | 1 test(s) waiting on `todo!()` |
-| 5 | `queens` | `checkpoint2/level5/queens` * | 6 test(s) waiting on `todo!()` |
-| 5 | `scytale_decoder` | `checkpoint2/level5/scytale_decoder` | 5 test(s) waiting on `todo!()` |
+| 1 | `nextprime` | `checkpoint2/level1/nextprime` | ⚠️ does not compile yet |
+| 1 | `previousprime` | `checkpoint2/level1/previousprime` | ⬜ `todo!()` |
+| 1 | `reverse_it` | `checkpoint2/level1/reverse_it` | ✅ passing |
+| 2 | `count_factorial_steps` | `checkpoint2/level2/count_factorial_steps` | ⬜ `todo!()` |
+| 2 | `lucas_number` | `checkpoint2/level2/lucas_number` | ⬜ `todo!()` |
+| 2 | `matrix_determinant` | `checkpoint2/level2/matrix_determinant` | ⬜ `todo!()` |
+| 2 | `own_and_return` | `checkpoint2/level2/own_and_return` | ⚠️ starter incomplete |
+| 3 | `check_user_name` | `checkpoint2/level3/check_user_name` | ⚠️ starter incomplete |
+| 3 | `dress_code` | `checkpoint2/level3/dress_code` | ⚠️ starter incomplete |
+| 3 | `get_document_id` | `checkpoint2/level3/get_document_id` | ⬜ `todo!()` |
+| 4 | `order_books` | `checkpoint2/level4/order_books` | ⚠️ starter incomplete |
+| 4 | `prime_checker` | `checkpoint2/level4/prime_checker` | ⚠️ starter incomplete |
+| 4 | `rot21` | `checkpoint2/level4/rot21` | ⬜ `todo!()` |
+| 5 | `queens` | `checkpoint2/level5/queens` * | ⬜ `todo!()` |
+| 5 | `scytale_decoder` | `checkpoint2/level5/scytale_decoder` | ⬜ `todo!()` |
+
+**Status** — ✅ passing · ⬜ `todo!()` (fails until implemented) · ⚠️ starter incomplete
+(the skeleton won't compile until you fill in the blanks) · ⚠️ does not compile yet.
 
 Adapted suites:
 - `queens` — the site uses `usize` + `can_attack(self, other: Self)`.

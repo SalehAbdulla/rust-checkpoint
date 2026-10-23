@@ -1,5 +1,3 @@
-// Reference solution — copy into src/lib.rs.
-
 #[derive(Debug, PartialEq, Eq)]
 pub struct Matrix(pub (i32, i32), pub (i32, i32));
 
