@@ -27,6 +27,6 @@ pub struct OfficeFour {
 
 impl OfficeOne {
     pub fn get_document_id(&self) -> Result<u32, ErrorOffice> {
-        todo!()
+        self.next_office?.next_office?.next_office?.document_id
     }
 }

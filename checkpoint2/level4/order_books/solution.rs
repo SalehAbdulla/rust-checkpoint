@@ -2,13 +2,16 @@
 
 pub mod library {
     pub mod books {
+
         pub struct Book {
             pub title: String,
             pub year: u32,
         }
+
     }
 
     pub mod writers {
+
         use super::books::Book;
 
         pub struct Writer {
@@ -16,6 +19,7 @@ pub mod library {
             pub last_name: String,
             pub books: Vec<Book>,
         }
+        
     }
 }
 
