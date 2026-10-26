@@ -6,5 +6,5 @@ pub fn is_prime(n: usize) -> bool {
 
 
 pub fn next_prime(n: usize) -> usize {
-    (n..).find(|d|is_prime(*d)).unwrap()
+    (n..).find(|&d|is_prime(d)).unwrap()
 }
