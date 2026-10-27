@@ -5,10 +5,10 @@ fn main() {
         name: "Terminator".to_owned(),
     };
 
-    // println!("{}", take_film_name(/* to be implemented */));
+    // println!("{}", take_film_name(my_film));
 
     println!("{}", read_film_name(&my_film));
-    println!("{}", take_film_name(my_film));
+    println!("{}", take_film_name( my_film));
 
     // the order of the print statements is intentional.
     // you can test this exercise properly by uncommenting out the first print statement,

@@ -5,19 +5,19 @@ pub enum AccessLevel {
 }
 
 pub struct User {
-    name: String,
-    access_level: AccessLevel
+    pub name:String,
+    pub access_level: AccessLevel,
 }
 
 impl User {
     pub fn new(name: String, level: AccessLevel) -> Self {
-        User { name, access_level: level }
+        Self { name, access_level: level }
     }
 
     pub fn send_name(&self) -> Option<&str> {
-        match &self.access_level {
+        match self.access_level {
             AccessLevel::Guest => None,
-            _=> Some(&self.name)
+            _ => Some(&self.name)
         }
     }
 }
