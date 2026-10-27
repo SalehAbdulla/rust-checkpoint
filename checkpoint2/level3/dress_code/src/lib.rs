@@ -1,5 +1,3 @@
-use crate::Hat::Baseball;
-
 #[derive(Debug, PartialEq, Eq)]
 pub enum Jacket {
     Black,
@@ -20,23 +18,16 @@ pub struct Outfit {
     pub hat: Hat,
 }
 
-
-pub fn choose_outfit(formality_level: Option<u32>, 
-    invitation_message: Result<&str, &str>) -> Outfit {
+pub fn choose_outfit(formality_level: Option<u32>, invitation_message: Result<&str, &str>) -> Outfit {
     
+    let mut jacket: Jacket = if formality_level == None {Jacket::Flowers} else if formality_level.unwrap() > 0 {Jacket::White} else {Jacket::Black};
     
-    let jacket = match formality_level {
-        None => Jacket::Flowers,
-        Some(0) => Jacket::Black,
-        Some(_) => Jacket::White
-    };
+    let mut hat: Hat = if invitation_message.is_ok() {Hat::Fedora} else {Hat::Snapback};
 
-    let hat = match (formality_level, invitation_message) {
-            (_ , Ok(_)) => Hat::Fedora,
-            (None, Err(_)) => Baseball,
-            _ => Hat::Snapback
-    };
+    if formality_level == None && invitation_message.is_err() {
+        jacket = Jacket::Flowers;
+        hat = Hat::Baseball;
+    }
 
-
-    Outfit { jacket, hat}
+    Outfit { jacket, hat }
 }

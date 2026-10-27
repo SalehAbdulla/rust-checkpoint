@@ -4,22 +4,26 @@ pub enum PrimeErr {
     Divider(usize),
 }
 
-pub fn prime_checker(nb: usize) -> Option<Result<usize, PrimeErr>>{
-    if nb <= 1 {
+pub fn prime_checker(n: usize) ->  Option<Result<usize, PrimeErr>> {
+    if n <= 1 {
         return None;
     }
-    if nb == 2 {
-        return Some(Ok(nb));
+
+    if n == 2 {
+        return Some(Ok(n));
     }
-    if nb %2 == 0 {
+
+    if n %2 == 0 {
         return Some(Err(PrimeErr::Even));
     }
+
     let mut d = 3;
-    while d * d <= nb {
-        if nb % d == 0 {
-            return Some(Err(PrimeErr::Divider(d)))
-        }
+
+    while d*d <= n {
+        if n % d == 0 {
+            return Some(Err(PrimeErr::Divider(d)));
+        }   
         d += 2;
     }
-    Some(Ok(nb))
+    Some(Ok(n))
 }

@@ -8,6 +8,8 @@ pub fn scytale_decoder(s: String, letters_per_turn: usize) -> Option<String> {
     let chars: Vec<char> = s.chars().collect();
 
     let rows = chars.len().div_ceil(letters_per_turn);
+
+    
     let mut out = String::new();
 
     for col in 0..letters_per_turn {
