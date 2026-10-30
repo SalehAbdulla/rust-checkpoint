@@ -1,17 +1,31 @@
-pub enum AccessLevel {}
+pub enum AccessLevel {
+    Guest,
+    Normal,
+    Admin
+}
 
-pub struct User {}
+pub struct User {
+    name: String,
+    access_level: AccessLevel
+}
 
 impl User {
     pub fn new(name: String, level: AccessLevel) -> Self {
-        todo!()
+        Self { name, access_level: level }
     }
 
     pub fn send_name(&self) -> Option<&str> {
-        todo!()
+        match self.access_level {
+            AccessLevel::Guest => None,
+            _ => Some(&self.name)
+        }
     }
 }
 
 pub fn check_user_name(user: &User) -> (bool, &str) {
-    todo!()
+    if user.send_name() != None {
+        (true, user.send_name().unwrap())
+    } else {
+        (false, "ERROR: User is guest")
+    }
 }
