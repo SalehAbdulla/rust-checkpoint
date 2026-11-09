@@ -5,8 +5,8 @@ pub enum AccessLevel {
 }
 
 pub struct User {
-    name: String,
-    access_level: AccessLevel
+    pub name: String,
+    pub access_level: AccessLevel
 }
 
 impl User {
@@ -23,9 +23,9 @@ impl User {
 }
 
 pub fn check_user_name(user: &User) -> (bool, &str) {
-    if user.send_name() != None {
-        (true, user.send_name().unwrap())
-    } else {
+    if user.send_name() == None {
         (false, "ERROR: User is guest")
+    } else {
+        (true, user.send_name().unwrap())
     }
 }

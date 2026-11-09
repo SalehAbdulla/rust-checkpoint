@@ -4,10 +4,11 @@ pub fn count_factorial_steps(factorial: u64) -> u64 {
     if factorial < 2 {
         return 0;
     }
-    let (mut n, mut f) = (1u64, 1u64);
-    while f < factorial {
-        n += 1;
-        f *= n;
+
+    let (mut a, mut b) = (1u64, 1u64);
+    while b < factorial {
+        a += 1;
+        b *= a;
     }
-    if f == factorial { n } else { 0 }
+    if b == factorial {a} else {0}
 }
