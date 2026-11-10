@@ -1,5 +1,3 @@
-// Reference solution — copy into src/lib.rs.
-
 #[derive(Debug, PartialEq, Eq, Hash, Clone, Copy)]
 pub enum Antigen {
     A,
@@ -20,39 +18,60 @@ pub struct BloodType {
     pub rh_factor: RhFactor,
 }
 
-impl BloodType {
-    fn all() -> Vec<Self> {
-        let mut v = Vec::new();
-        for antigen in [Antigen::A, Antigen::AB, Antigen::B, Antigen::O] {
-            for rh_factor in [RhFactor::Positive, RhFactor::Negative] {
-                v.push(BloodType { antigen, rh_factor });
-            }
-        }
-        v
-    }
 
+impl BloodType {
     pub fn can_receive_from(self, other: Self) -> bool {
-        let antigen_ok = match self.antigen {
-            Antigen::AB => true,
-            Antigen::A => matches!(other.antigen, Antigen::A | Antigen::O),
-            Antigen::B => matches!(other.antigen, Antigen::B | Antigen::O),
-            Antigen::O => matches!(other.antigen, Antigen::O),
-        };
-        let rh_ok = self.rh_factor == RhFactor::Positive || other.rh_factor == RhFactor::Negative;
-        antigen_ok && rh_ok
+        let a = self.antigen == Antigen::AB ||
+                other.antigen == Antigen::O ||
+                self.antigen == other.antigen;
+
+        let b = self.rh_factor == RhFactor::Positive ||
+                other.rh_factor == RhFactor::Negative;
+
+        a && b
     }
 
     pub fn donors(self) -> Vec<Self> {
-        Self::all()
-            .into_iter()
-            .filter(|&b| self.can_receive_from(b))
-            .collect()
+        let mut result = Vec::new();
+
+        let aaa = [Antigen::A, Antigen::B, Antigen::AB, Antigen::O];
+        let sign = [RhFactor::Positive, RhFactor::Negative];
+
+        for a in aaa {
+            for b in sign {
+                let blood = BloodType {
+                    antigen: a,
+                    rh_factor: b,
+                };
+
+                if self.can_receive_from(blood) {
+                    result.push(blood);
+                }
+            }
+        }
+
+        result
     }
 
     pub fn recipients(self) -> Vec<Self> {
-        Self::all()
-            .into_iter()
-            .filter(|&b| b.can_receive_from(self))
-            .collect()
+        let mut result = Vec::new();
+
+        let aaa = [Antigen::A, Antigen::B, Antigen::AB, Antigen::O];
+        let sign = [RhFactor::Positive, RhFactor::Negative];
+
+        for a in aaa {
+            for b in sign {
+                let blood = BloodType {
+                    antigen: a,
+                    rh_factor: b,
+                };
+
+                if blood.can_receive_from(self) {
+                    result.push(blood);
+                }
+            }
+        }
+
+        result
     }
 }

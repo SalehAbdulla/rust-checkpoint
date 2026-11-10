@@ -5,12 +5,20 @@ pub struct Matrix(pub Vec<Vec<i32>>);
 
 impl Matrix {
     pub fn new(slice: &[&[i32]]) -> Self {
-        todo!()
+        Matrix(slice.iter().map(|row| row.to_vec()).collect())
     }
 }
 
 impl fmt::Display for Matrix {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        todo!()
+        let rows: Vec<String> = self
+        .0
+        .iter()
+        .map(|row| {
+            let cells: vec<String> = row.iter().map(|n| n.to_string()).collect();
+            format!("({})", cells.join(" "))
+        })
+        .collect();
+        write!(f, rows.join("\n"))
     }
 }

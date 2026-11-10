@@ -20,14 +20,50 @@ pub struct BloodType {
 
 impl BloodType {
     pub fn can_receive_from(self, other: Self) -> bool {
-        todo!()
+        let a = self.antigen == Antigen::AB ||
+                other.antigen == Antigen::O ||
+                self.antigen == other.antigen;
+        let b = self.rh_factor == RhFactor::Positive ||
+                other.rh_factor == RhFactor::Negative;
+
+        a && b
     }
 
     pub fn donors(self) -> Vec<Self> {
-        todo!()
+        let mut result = Vec::new();
+        let aaa = [Antigen::A, Antigen::AB, Antigen::O, Antigen::B];
+        let bbb = [RhFactor::Positive, RhFactor::Negative];
+
+        for a in aaa {
+            for b in bbb {
+                let blood = BloodType{
+                    antigen:a,
+                    rh_factor:b
+                };
+                if self.can_receive_from(blood) {
+                    result.push(blood);
+                }
+            }
+        }
+        result
     }
 
     pub fn recipients(self) -> Vec<Self> {
-        todo!()
+        let mut result = Vec::new();
+        let aaa = [Antigen::A, Antigen::AB, Antigen::O, Antigen::B];
+        let bbb = [RhFactor::Positive, RhFactor::Negative];
+
+        for a in aaa {
+            for b in bbb {
+                let blood = BloodType{
+                    antigen:a,
+                    rh_factor:b
+                };
+                if blood.can_receive_from(self) {
+                    result.push(blood);
+                }
+            }
+        }
+        result
     }
 }
